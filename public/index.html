@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <h1>Mini-sitio comunitario</h1>
+    <h1>🌍 Mini-sitio Comunitario</h1>
     <p>
       Proyecto único de Semana 5 para difusión responsable, calendario editorial, documentación y transferencia tecnológica.
     </p>
@@ -16,75 +16,72 @@
 
   <main>
     <section>
-      <h2>Documentación como transparencia</h2>
+      <h2>📚 Documentación como Transparencia</h2>
       <p>
-        Un proyecto comunitario debe poder entenderse, ejecutarse, probarse y transferirse a otras personas mediante documentación clara.
+        Un proyecto comunitario debe poder entenderse, ejecutarse, probarse y transferirse a otras personas mediante documentación clara y accesible.
       </p>
     </section>
 
     <section>
-      <h2>Login pedagógico</h2>
+      <h2>🔐 Login Pedagógico</h2>
       <p>
         Este login es solo una práctica para preparar el concepto de middleware de la Clase 25.
         No uses credenciales reales.
       </p>
 
-      <label for="usuario">Usuario:</label>
-      <br>
-      <input id="usuario" type="text" value="docente">
-      <br><br>
-
-      <label for="clave">Clave:</label>
-      <br>
-      <input id="clave" type="password" value="demo">
-      <br><br>
+      <label for="usuario">👤 Usuario:</label>
+      <input id="usuario" type="text" value="docente" placeholder="Ingresa tu usuario">
+      
+      <label for="clave">🔑 Clave:</label>
+      <input id="clave" type="password" value="demo" placeholder="Ingresa tu contraseña">
 
       <button id="btnLogin">Ingresar</button>
 
       <p id="mensajeLogin">Aquí aparecerá la respuesta del login pedagógico.</p>
     </section>
+
     <section>
-        <h2>Ruta protegida pedagógica</h2>
-        <p>
-          Esta sección permite probar un middleware simple. Primero realiza el login pedagógico.
-          Luego prueba el acceso a la revisión editorial.
-        </p>
-      
-        <button id="btnRevisionEditorial">Probar revisión editorial protegida</button>
-      
-        <div id="contenedorRevisionEditorial" class="tablero">
-          Aquí aparecerá la respuesta de la ruta protegida.
-        </div>
-      </section>
-      
-    <section>
-      <h2>Tablero de mensajes comunitarios</h2>
+      <h2>🛡️ Ruta Protegida Pedagógica</h2>
       <p>
-        Esta sección funciona como vitrina comunitaria. Los mensajes se cargan desde la API propia.
+        Esta sección permite probar un middleware simple. Primero realiza el login pedagógico.
+        Luego prueba el acceso a la revisión editorial.
       </p>
-      <button id="btnMensajes">Cargar mensajes</button>
+      
+      <button id="btnRevisionEditorial">Probar Revisión Editorial Protegida</button>
+      
+      <div id="contenedorRevisionEditorial" class="tablero">
+        Aquí aparecerá la respuesta de la ruta protegida.
+      </div>
+    </section>
+      
+    <section>
+      <h2>💬 Tablero de Mensajes Comunitarios</h2>
+      <p>
+        Esta sección funciona como vitrina comunitaria. Los mensajes se cargan desde la API propia y muestran diferentes perspectivas y categorías.
+      </p>
+      <button id="btnMensajes">Cargar Mensajes</button>
       <div id="contenedorMensajes" class="tablero">
         Aquí aparecerán los mensajes comunitarios.
       </div>
     </section>
 
     <section>
-      <h2>Calendario editorial</h2>
+      <h2>📅 Calendario Editorial</h2>
       <p>
-        El calendario editorial se consulta desde el backend y permite organizar publicaciones responsables.
+        El calendario editorial se consulta desde el backend y permite organizar publicaciones responsables en diferentes canales y fechas.
       </p>
-      <button id="btnCalendario">Cargar calendario</button>
+      <button id="btnCalendario">Cargar Calendario</button>
       <div id="contenedorCalendario" class="tablero">
         Aquí aparecerán las piezas del calendario editorial.
       </div>
     </section>
 
     <section>
-      <h2>Resumen de la API propia</h2>
+      <h2>📊 Resumen de la API Propia</h2>
       <p>
-        Esta sección muestra un resumen generado por el backend a partir de los datos del proyecto.
+        Esta sección muestra un resumen generado por el backend a partir de los datos del proyecto, incluyendo estadísticas y análisis.
       </p>
-      <button id="btnResumen">Cargar resumen</button>
+      <button id="btnResumen">Cargar Resumen</button>
       <div id="contenedorResumen" class="tablero">
         Aquí aparecerá el resumen del proyecto.
       </div>

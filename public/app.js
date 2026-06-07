@@ -14,10 +14,10 @@ const clave = document.getElementById("clave")
 const btnRevisionEditorial = document.getElementById("btnRevisionEditorial")
 const contenedorRevisionEditorial = document.getElementById("contenedorRevisionEditorial")
 
+// Agregar listeners
 btnRevisionEditorial.addEventListener("click", () => {
-    cargarRevisionEditorial()
-  })
-  
+  cargarRevisionEditorial()
+})
 
 btnMensajes.addEventListener("click", () => {
   cargarMensajes()
@@ -34,6 +34,16 @@ btnResumen.addEventListener("click", () => {
 btnLogin.addEventListener("click", () => {
   hacerLogin()
 })
+
+// Función auxiliar para mostrar estado de carga
+function mostrarCargando(contenedor) {
+  contenedor.innerHTML = `
+    <div style="text-align: center; padding: 40px; color: #667eea;">
+      <div style="font-size: 2em; margin-bottom: 15px;">⏳</div>
+      <p style="font-size: 1.1em; font-weight: 600;">Cargando datos...</p>
+    </div>
+  `
+}
 
 async function hacerLogin() {
   try {
@@ -57,76 +67,102 @@ async function hacerLogin() {
     if (respuesta.ok) {
       localStorage.setItem("tokenDemo", datos.token)
       localStorage.setItem("rolDemo", datos.rol)
+      // Agregar un efecto visual de éxito
+      mensajeLogin.style.background = "linear-gradient(135deg, #90EE90 0%, #32CD32 100%)"
+      mensajeLogin.style.color = "#fff"
+    } else {
+      mensajeLogin.style.background = "linear-gradient(135deg, #FFB6C6 0%, #FF6B6B 100%)"
+      mensajeLogin.style.color = "#fff"
     }
   } catch (error) {
     mensajeLogin.textContent = "No fue posible realizar el login pedagógico. Revisa el servidor."
+    mensajeLogin.style.background = "linear-gradient(135deg, #FFB6C6 0%, #FF6B6B 100%)"
+    mensajeLogin.style.color = "#fff"
   }
 }
 
 async function cargarMensajes() {
   try {
+    mostrarCargando(contenedorMensajes)
+    
     const respuesta = await fetch("/api/mensajes")
     const mensajes = await respuesta.json()
 
     contenedorMensajes.innerHTML = ""
 
-    for (const mensaje of mensajes) {
-      const tarjeta = document.createElement("article")
-      tarjeta.classList.add("tarjeta-mensaje")
+    mensajes.forEach((mensaje, index) => {
+      setTimeout(() => {
+        const tarjeta = document.createElement("article")
+        tarjeta.classList.add("tarjeta-mensaje")
 
-      tarjeta.innerHTML = `
-        <h3>${mensaje.titulo}</h3>
-        <p>${mensaje.mensaje}</p>
+        tarjeta.innerHTML = `
+          <h3>💬 ${mensaje.titulo}</h3>
+          <p>${mensaje.mensaje}</p>
 
-        <p>
-          <span class="etiqueta">Categoría: ${mensaje.categoria}</span>
-          <span class="etiqueta">Audiencia: ${mensaje.audiencia}</span>
-          <span class="etiqueta">Tono: ${mensaje.tono}</span>
-        </p>
+          <p>
+            <span class="etiqueta">📂 ${mensaje.categoria}</span>
+            <span class="etiqueta">👥 ${mensaje.audiencia}</span>
+            <span class="etiqueta">🎭 ${mensaje.tono}</span>
+          </p>
 
-        <p><strong>Llamado a la acción:</strong> ${mensaje.llamadoAccion}</p>
-        <p class="texto-secundario"><strong>Fuente:</strong> ${mensaje.fuente}</p>
-        <p class="texto-secundario"><strong>Revisión editorial:</strong> ${mensaje.revisionEditorial}</p>
-      `
+          <p><strong>🎯 Llamado a la acción:</strong> ${mensaje.llamadoAccion}</p>
+          <p class="texto-secundario"><strong>📖 Fuente:</strong> ${mensaje.fuente}</p>
+          <p class="texto-secundario"><strong>✏️ Revisión editorial:</strong> ${mensaje.revisionEditorial}</p>
+        `
 
-      contenedorMensajes.appendChild(tarjeta)
-    }
+        contenedorMensajes.appendChild(tarjeta)
+      }, index * 100)
+    })
   } catch (error) {
-    contenedorMensajes.textContent = "No fue posible cargar los mensajes. Revisa que el servidor esté funcionando."
+    contenedorMensajes.innerHTML = `
+      <div style="text-align: center; color: #FF6B6B; padding: 20px;">
+        <p style="font-size: 1.1em;">❌ No fue posible cargar los mensajes. Revisa que el servidor esté funcionando.</p>
+      </div>
+    `
   }
 }
 
 async function cargarCalendario() {
   try {
+    mostrarCargando(contenedorCalendario)
+    
     const respuesta = await fetch("/api/calendario")
     const calendario = await respuesta.json()
 
     contenedorCalendario.innerHTML = ""
 
-    for (const pieza of calendario) {
-      const tarjeta = document.createElement("article")
-      tarjeta.classList.add("tarjeta-mensaje")
+    calendario.forEach((pieza, index) => {
+      setTimeout(() => {
+        const tarjeta = document.createElement("article")
+        tarjeta.classList.add("tarjeta-mensaje")
 
-      tarjeta.innerHTML = `
-        <h3>Semana ${pieza.semana} - ${pieza.dia}</h3>
-        <p><strong>Tema:</strong> ${pieza.tema}</p>
-        <p><strong>Pieza:</strong> ${pieza.pieza}</p>
-        <p><strong>Canal:</strong> ${pieza.canal}</p>
-        <p><strong>Público objetivo:</strong> ${pieza.publicoObjetivo}</p>
-        <p><strong>Propósito:</strong> ${pieza.proposito}</p>
-        <p><strong>Llamado a la acción:</strong> ${pieza.llamadoAccion}</p>
-        <p class="texto-secundario"><strong>Fuente:</strong> ${pieza.fuente}</p>
-      `
+        tarjeta.innerHTML = `
+          <h3>📅 Semana ${pieza.semana} - ${pieza.dia}</h3>
+          <p><strong>🎯 Tema:</strong> ${pieza.tema}</p>
+          <p><strong>📰 Pieza:</strong> ${pieza.pieza}</p>
+          <p><strong>📢 Canal:</strong> ${pieza.canal}</p>
+          <p><strong>👥 Público objetivo:</strong> ${pieza.publicoObjetivo}</p>
+          <p><strong>💡 Propósito:</strong> ${pieza.proposito}</p>
+          <p><strong>🎯 Llamado a la acción:</strong> ${pieza.llamadoAccion}</p>
+          <p class="texto-secundario"><strong>📖 Fuente:</strong> ${pieza.fuente}</p>
+        `
 
-      contenedorCalendario.appendChild(tarjeta)
-    }
+        contenedorCalendario.appendChild(tarjeta)
+      }, index * 100)
+    })
   } catch (error) {
-    contenedorCalendario.textContent = "No fue posible cargar el calendario editorial. Revisa que el servidor esté funcionando."
+    contenedorCalendario.innerHTML = `
+      <div style="text-align: center; color: #FF6B6B; padding: 20px;">
+        <p style="font-size: 1.1em;">❌ No fue posible cargar el calendario editorial. Revisa que el servidor esté funcionando.</p>
+      </div>
+    `
   }
 }
 
 async function cargarResumen() {
   try {
+    mostrarCargando(contenedorResumen)
+    
     const respuesta = await fetch("/api/resumen")
     const resumen = await respuesta.json()
 
@@ -136,51 +172,62 @@ async function cargarResumen() {
     tarjeta.classList.add("tarjeta-mensaje")
 
     tarjeta.innerHTML = `
-      <h3>Resumen del proyecto</h3>
-      <p>Total de mensajes: ${resumen.totalMensajes}</p>
-      <p>Total de piezas del calendario: ${resumen.totalPiezasCalendario}</p>
-      <p>Categorías encontradas: ${resumen.categoriasMensajes.join(", ")}</p>
-      <p>${resumen.mensaje}</p>
+      <h3>📊 Resumen del Proyecto</h3>
+      <p>💬 <strong>Total de mensajes:</strong> <span style="color: #667eea; font-weight: 700; font-size: 1.2em;">${resumen.totalMensajes}</span></p>
+      <p>📅 <strong>Total de piezas del calendario:</strong> <span style="color: #764ba2; font-weight: 700; font-size: 1.2em;">${resumen.totalPiezasCalendario}</span></p>
+      <p>🏷️ <strong>Categorías encontradas:</strong> ${resumen.categoriasMensajes.join(", ")}</p>
+      <p>💭 ${resumen.mensaje}</p>
     `
 
     contenedorResumen.appendChild(tarjeta)
   } catch (error) {
-    contenedorResumen.textContent = "No fue posible cargar el resumen. Revisa que el servidor esté funcionando."
+    contenedorResumen.innerHTML = `
+      <div style="text-align: center; color: #FF6B6B; padding: 20px;">
+        <p style="font-size: 1.1em;">❌ No fue posible cargar el resumen. Revisa que el servidor esté funcionando.</p>
+      </div>
+    `
   }
 }
 
 async function cargarRevisionEditorial() {
-    try {
-      const token = localStorage.getItem("tokenDemo")
-  
-      const respuesta = await fetch("/api/revision-editorial", {
-        headers: {
-          "Authorization": token
-        }
-      })
-  
-      const datos = await respuesta.json()
-  
-      contenedorRevisionEditorial.innerHTML = ""
-  
-      const tarjeta = document.createElement("article")
-      tarjeta.classList.add("tarjeta-mensaje")
-  
-      tarjeta.innerHTML = `
-        <h3>Revisión editorial protegida</h3>
-        <p>${datos.mensaje}</p>
-        <p>${datos.recomendacion || ""}</p>
-      `
-  
-      if (datos.criterios) {
-        tarjeta.innerHTML += `
-          <p><strong>Criterios:</strong> ${datos.criterios.join(", ")}</p>
-        `
+  try {
+    mostrarCargando(contenedorRevisionEditorial)
+    
+    const token = localStorage.getItem("tokenDemo")
+
+    const respuesta = await fetch("/api/revision-editorial", {
+      headers: {
+        "Authorization": token
       }
-  
-      contenedorRevisionEditorial.appendChild(tarjeta)
-    } catch (error) {
-      contenedorRevisionEditorial.textContent = "No fue posible consultar la ruta protegida."
+    })
+
+    const datos = await respuesta.json()
+
+    contenedorRevisionEditorial.innerHTML = ""
+
+    const tarjeta = document.createElement("article")
+    tarjeta.classList.add("tarjeta-mensaje")
+
+    tarjeta.innerHTML = `
+      <h3>🛡️ Revisión Editorial Protegida</h3>
+      <p>${datos.mensaje}</p>
+      <p>${datos.recomendacion || ""}</p>
+    `
+
+    if (datos.criterios) {
+      tarjeta.innerHTML += `
+        <p><strong>✅ Criterios:</strong> ${datos.criterios.join(", ")}</p>
+      `
     }
+
+    contenedorRevisionEditorial.appendChild(tarjeta)
+  } catch (error) {
+    contenedorRevisionEditorial.innerHTML = `
+      <div style="text-align: center; color: #FF6B6B; padding: 20px;">
+        <p style="font-size: 1.1em;">❌ No fue posible consultar la ruta protegida.</p>
+      </div>
+    `
   }
+}
+
   
