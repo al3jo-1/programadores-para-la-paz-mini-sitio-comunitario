@@ -113,6 +113,34 @@ app.get("/api/revision-editorial", verificarTokenDemo, (req, res) => {
   })
 })
 
+app.post("/api/enviar-alerta", async (req, res) => {
+  const alerta = req.body
+  const WEBHOOK_N8N = "https://jhonny-madera.app.n8n.cloud/webhook-test/alerta-pedagogica"
+
+  try {
+    const respuesta = await fetch(WEBHOOK_N8N, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(alerta)
+    })
+
+    const cuerpo = await respuesta.text()
+
+    res.status(respuesta.ok ? 200 : 502).json({
+      status: respuesta.status,
+      statusText: respuesta.statusText,
+      body: cuerpo
+    })
+  } catch (error) {
+    res.status(502).json({
+      mensaje: "No se pudo conectar con el Webhook de n8n.",
+      detalle: error.message
+    })
+  }
+})
+
 app.use((req, res) => {
   res.status(404).json({
     mensaje: "Ruta no encontrada. Revisa la dirección solicitada."
